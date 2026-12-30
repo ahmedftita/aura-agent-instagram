@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build & test artifacts
+dist/
+build/
+coverage/
+
+# Environment & secrets (keep only placeholder templates)
+.env
+.env.*
+!.env.example
+!.env.production.example
+*.pem
+*.key
+*.p12
+
+# Local uploaded media & private data dumps
+server/uploads/*
+!server/uploads/.gitkeep
+WhatsApp Image*.*
+server/data/
+dump/
+*.bson
+*.archive
+*.gz
+*.sql
+*.sqlite
+*.bak
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

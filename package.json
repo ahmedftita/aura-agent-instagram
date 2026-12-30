@@ -1,0 +1,25 @@
+{
+  "name": "auradigital-social-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AuraDigital Social Agent — AI-Powered Instagram Growth & Client Management",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT -c yellow,cyan \"npm --workspace=server run dev\" \"npm --workspace=client run dev\"",
+    "dev:server": "npm --workspace=server run dev",
+    "dev:client": "npm --workspace=client run dev",
+    "build": "npm --workspace=client run build",
+    "start": "npm --workspace=server run start",
+    "start:prod": "node -e \"process.env.NODE_ENV='production'; import('./server/src/server.js')\"",
+    "seed": "npm --workspace=server run seed",
+    "test": "npm --workspace=server run test && npm --workspace=client run test",
+    "test:server": "npm --workspace=server run test",
+    "test:client": "npm --workspace=client run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

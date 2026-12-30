@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8F5EF;
+    color: #292722;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F8F5EF;
+    background-image:
+      radial-gradient(circle at 12% 6%, rgba(216, 195, 165, 0.22), transparent 36%),
+      radial-gradient(circle at 90% 4%, rgba(185, 154, 98, 0.12), transparent 32%);
+    min-height: 100dvh;
+    overflow-x: clip;
+    text-size-adjust: 100%;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  /* Custom refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1ECE2;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D4B988;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B99A62;
+  }
+}
+
+@layer components {
+  .luxury-card {
+    @apply bg-white border border-beige-200 rounded-2xl shadow-luxury min-w-0;
+  }
+  .luxury-input {
+    @apply w-full min-h-[44px] rounded-xl border border-beige-300 bg-ivory-100/60 px-3.5 py-2.5 text-base sm:text-sm text-charcoal-900 placeholder:text-charcoal-400 focus:border-gold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-400/20 transition;
+  }
+  .luxury-label {
+    @apply block text-[11px] font-semibold uppercase tracking-wider text-charcoal-500 mb-1.5;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 px-4 py-2.5 text-sm font-medium text-white shadow-gold hover:from-gold-600 hover:to-gold-700 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation;
+  }
+  .btn-ivory {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-beige-300 bg-white px-4 py-2.5 text-sm font-medium text-charcoal-800 hover:bg-beige-100 hover:border-champagne-400 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation;
+  }
+  .btn-charcoal {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl bg-charcoal-900 px-4 py-2.5 text-sm font-medium text-ivory-100 hover:bg-charcoal-700 active:scale-[0.98] transition disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-800 hover:bg-rose-100 active:scale-[0.98] transition disabled:opacity-50 touch-manipulation;
+  }
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px] inline-flex items-center justify-center touch-manipulation;
+  }
+}
+
+/* Safe-area helpers for iOS notch/home-indicator & Android gesture bar */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.bottom-safe-offset {
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+.main-mobile-pad {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  .main-mobile-pad {
+    padding-bottom: 2rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDrawer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+.animate-drawer {
+  animation: slideInDrawer 0.22s ease-out;
+}
+
+.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Hide scrollbars on horizontal filter chip bars on mobile while keeping scroll usable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
