@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 let memoryServerInstance = null;
+let connectPromise = null;
 
 export async function connectDatabase(overrideUri = null) {
   mongoose.set('strictQuery', true);
@@ -40,7 +41,19 @@ export async function connectDatabase(overrideUri = null) {
   return mongoose.connection;
 }
 
+// Reuse an existing Mongoose connection across warm serverless invocations (e.g. Vercel Services).
+export async function ensureDatabaseConnected() {
+  if (mongoose.connection.readyState === 1) return mongoose.connection;
+  if (!connectPromise) {
+    connectPromise = connectDatabase().finally(() => {
+      connectPromise = null;
+    });
+  }
+  return connectPromise;
+}
+
 export async function disconnectDatabase() {
+  connectPromise = null;
   await mongoose.disconnect();
   if (memoryServerInstance) {
     await memoryServerInstance.stop();

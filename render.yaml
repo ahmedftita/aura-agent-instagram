@@ -1,0 +1,99 @@
+# Render Blueprint — AuraDigital Social Agent Backend (0 EUR/mois — Free Tier)
+# Docs: https://render.com/docs/blueprint-spec
+# NOTE:
+# - Frontend (client/) is deployed separately on Vercel (uses root vercel.json).
+# - Keep your EXISTING local ENCRYPTION_KEY if connecting to the active MongoDB Atlas DB
+#   that already holds encrypted Meta tokens (e.g. @aura_____digital).
+# - After deploying, copy your Render HTTPS URL (e.g. https://auradigital-api.onrender.com)
+#   and set VITE_API_URL=https://<your-render-url>/api on Vercel, then redeploy Vercel.
+
+services:
+  - type: web
+    name: auradigital-social-agent-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: server
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "false"
+      - key: USE_MEMORY_DB
+        value: "false"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: ENABLE_SCHEDULER
+        value: "true"
+      - key: TIMEZONE
+        value: Africa/Tunis
+
+      # Explicit CORS allowlist (comma-separated HTTPS origins, NO trailing slash)
+      # Example: https://aura-agent-instagram.vercel.app
+      - key: CLIENT_URL
+        sync: false
+
+      # MongoDB Atlas connection string
+      - key: MONGODB_URI
+        sync: false
+
+      # Auth & Encryption secrets
+      # Generate JWT_SECRET automatically; paste your EXISTING ENCRYPTION_KEY to keep Atlas tokens readable
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: ENCRYPTION_KEY
+        sync: false
+
+      # Groq AI
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_API_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: GROQ_TIMEOUT_MS
+        value: "30000"
+
+      # Meta Instagram API with Unified Login
+      # After first deploy, set INSTAGRAM_REDIRECT_URI & META_REDIRECT_URI to:
+      #   https://<your-render-url>/api/instagram/auth/callback
+      - key: META_APP_ID
+        sync: false
+      - key: META_CONFIG_ID
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: INSTAGRAM_REDIRECT_URI
+        sync: false
+      - key: META_REDIRECT_URI
+        sync: false
+      - key: META_WEBHOOK_VERIFY_TOKEN
+        generateValue: true
+      - key: META_GRAPH_API_VERSION
+        value: v21.0
+
+      # Cloudinary (public HTTPS media storage for Instagram publishing)
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_UPLOAD_FOLDER
+        value: auradigital/instagram
+
+      # Optional: Real Prospect Discovery (independent & optional)
+      - key: GEOAPIFY_API_KEY
+        sync: false
+      - key: SERPER_API_KEY
+        sync: false

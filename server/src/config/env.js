@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
@@ -149,6 +150,8 @@ export const isGroqConfigured = () => Boolean(env.GROQ_API_KEY);
 export const isCloudinaryConfigured = () =>
   Boolean(env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET);
 
-export const uploadsDir = path.resolve(__dirname, '../../uploads');
+export const uploadsDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'auradigital-uploads')
+  : path.resolve(__dirname, '../../uploads');
 
 export default env;

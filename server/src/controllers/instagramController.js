@@ -74,7 +74,8 @@ export const startOAuth = asyncHandler(async (req, res) => {
 
 export const oauthCallback = asyncHandler(async (req, res) => {
   const { code, state, error, error_description, error_reason } = req.query;
-  const redirectBase = `${env.CLIENT_URL.replace(/\/$/, '')}/settings?tab=instagram`;
+  const primaryClientUrl = env.CLIENT_URL.split(',')[0].trim().replace(/\/$/, '');
+  const redirectBase = `${primaryClientUrl}/settings?tab=instagram`;
   const wantsHtml = (req.headers.accept || '').includes('text/html');
 
   if (error) {

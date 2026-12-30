@@ -7,6 +7,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import env, { uploadsDir } from './config/env.js';
+import { ensureDatabaseConnected } from './config/db.js';
 import { apiRateLimiter } from './middleware/rateLimiter.js';
 import { sanitizeRequest } from './middleware/sanitize.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
@@ -77,7 +78,20 @@ app.use(
   })
 );
 
-app.use('/api', apiRateLimiter, apiRoutes);
+app.use(
+  '/api',
+  async (req, _res, next) => {
+    if (req.path === '/health') return next();
+    try {
+      await ensureDatabaseConnected();
+      return next();
+    } catch (err) {
+      return next(err);
+    }
+  },
+  apiRateLimiter,
+  apiRoutes
+);
 
 // Serve built React frontend in production when client/dist exists (single-service deploy option)
 if (env.NODE_ENV === 'production' && fs.existsSync(path.join(clientDistDir, 'index.html'))) {
